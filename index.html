@@ -1744,7 +1744,7 @@ document.getElementById('meBtn').onclick=meMenu;
 window.addEventListener('online',()=>{if(TOKEN){NODATA=false;enterApp()}});
 window.addEventListener('hashchange',()=>{if(!TOKEN)return;render();window.scrollTo(0,0)});
 /* ==================== وضع العرض التجريبي (بيانات وهمية، من غير سيرفر) ==================== */
-const DKEY='autoz_demo_store_v1';
+const DKEY='autoz_demo_store_v2';
 const DEMO_BRANCHES=['ديرب نجم','العاشر من رمضان'];
 const DEMO_ME={id:'u-demo',name:'حساب تجريبي',email:'demo@example.com',role:'admin',branch:null,perms:{},active:true};
 function demoPut(st){try{localStorage.setItem(DKEY,JSON.stringify(st))}catch(e){}}
@@ -1760,17 +1760,17 @@ function demoSeed(){
     vehicle:{kind:'ملاكي',model:'تويوتا كورولا',year:'2023',cost:430000},color:'رمادي',plate:'٤٢٥١ س ط ع',
     vin:'JTDBR32E730123456',engine:'1ZZ1234567',supplier:'معرض النور',cond:'مستعمل',
     saleDate:mo(-4),deliveryDate:mo(-4),papersDate:mo(-4),ownershipKept:'الرخصة باسم العميل',carNamedTo:'أحمد محمود عبد الرحمن',
-    price:480000,down:60000,monthly:9500,months:24,dueDay:10,firstDue:mo(-3),downDate:mo(-4),
+    price:480000,down:60000,monthly:17500,months:24,dueDay:10,firstDue:mo(-3),downDate:mo(-4),
     fileNo:'12',pageNo:'3',note:'',
-    payments:[P('dp1',60000,mo(-4),'مقدم'),P('dp2',9500,mo(-3),'قسط 1')],
-    notes:[{id:'dn1',no:1,kind:'inst',n:2,amount:9500,due:mo(-2),at:mo(-3),by:'حساب تجريبي'}]};
+    payments:[P('dp1',60000,mo(-4),'مقدم'),P('dp2',17500,mo(-3),'قسط 1')],
+    notes:[{id:'dn1',no:1,kind:'inst',n:2,amount:17500,due:mo(-2),at:mo(-3),by:'حساب تجريبي'}]};
   const c2={id:'dc2',name:'محمد إبراهيم عوض',phone:'01000000003',nid:'29501011200033',branch:'العاشر من رمضان',town:'العاشر من رمضان',
     address:'١٢ شارع المدينة، العاشر من رمضان',idAddress:'١٢ شارع المدينة، العاشر من رمضان',homeAddress:'',
     guarantor:'إبراهيم عوض سالم',guarNid:'26501011200044',guarPhone:'01100000004',guarAddr:'١٢ شارع المدينة، العاشر من رمضان',
     vehicle:{kind:'ميكروباص',model:'هيونداي H1',year:'2022',cost:610000},color:'ابيض',plate:'٨٨٢٠ ن ص م',
     vin:'KMHWH81KBEU123456',engine:'D4CB654321',supplier:'معرض الأمانة',cond:'مستعمل',
     saleDate:dd(-6),deliveryDate:dd(-6),papersDate:dd(-5),ownershipKept:'الرخصة باسم المعرض لحد آخر قسط',carNamedTo:'محمد إبراهيم عوض',
-    price:720000,down:80000,monthly:12000,months:18,dueDay:20,firstDue:dd(12),downDate:dd(-6),
+    price:368000,down:80000,monthly:12000,months:24,dueDay:20,firstDue:dd(12),downDate:dd(-6),
     fileNo:'7',pageNo:'1',note:'بيسدد كاش في المعرض',
     payments:[P('dp3',80000,dd(-6),'مقدم')],notes:[]};
   const c3={id:'dc3',name:'سعيد عبد الرحمن علي',phone:'01000000005',nid:'28801011200055',branch:'ديرب نجم',town:'ديرب نجم',
@@ -1779,9 +1779,9 @@ function demoSeed(){
     vehicle:{kind:'ملاكي',model:'هيونداي إلنترا',year:'2021',cost:255000},color:'أسود',plate:'١١٤٧ ر ك ب',
     vin:'KMHD35LE7DU654321',engine:'G4NB987654',supplier:'معرض النور',cond:'مستعمل',
     saleDate:mo(-1),deliveryDate:mo(-1),papersDate:mo(-1),ownershipKept:'الرخصة باسم العميل',carNamedTo:'سعيد عبد الرحمن علي',
-    price:300000,down:40000,monthly:7000,months:12,dueDay:20,firstDue:mo(-1),downDate:mo(-1),
+    price:280000,down:40000,monthly:10000,months:24,dueDay:20,firstDue:mo(-1),downDate:mo(-1),
     fileNo:'18',pageNo:'2',note:'',
-    payments:[P('dp4',40000,mo(-1),'مقدم'),P('dp5',7000,mo(-1),'قسط 1')],notes:[]};
+    payments:[P('dp4',40000,mo(-1),'مقدم'),P('dp5',10000,mo(-1),'قسط 1')],notes:[]};
   const c4={id:'dc4',name:'حسام الدين فتحي',phone:'01000000007',nid:'28001011200077',branch:'العاشر من رمضان',town:'العاشر من رمضان',
     address:'٩ شارع الجامع، العاشر من رمضان',idAddress:'٩ شارع الجامع، العاشر من رمضان',homeAddress:'',
     guarantor:'فتحي حسن محمود',guarNid:'25501011200088',guarPhone:'01100000008',guarAddr:'٩ شارع الجامع، العاشر من رمضان',
