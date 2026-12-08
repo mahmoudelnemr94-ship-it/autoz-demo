@@ -1390,7 +1390,7 @@ function expModal(){
 function addCustModal(){
   const branches=isAdmin()?(BRANCHES.length?BRANCHES:[...new Set(S.customers.map(c=>c.branch))].filter(Boolean)):[ME.branch].filter(Boolean);
   const now=new Date();
-  const d=modal(`<h3>عميل جديد</h3><div class="sub">هيتحفظ على السيرفر، وكل موظفين الفرع هيشوفوه.</div>
+  const d=modal(`<h3>عميل جديد</h3><div class="sub">هيتحفظ على المتصفح ده بس — دي نسخة تجريبية.</div>
   <label class="f" style="margin-top:10px">اسم العميل</label><input class="in sm" id="ncName" placeholder="الاسم زي ما هو في العقد">
   <label class="f">الموبايل</label><input class="in sm" id="ncPhone" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
   <label class="f">الضامن</label><input class="in sm" id="ncGuar" placeholder="مثال: أحمد السيد (الأب)">
