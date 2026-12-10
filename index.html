@@ -3673,10 +3673,11 @@ function demoNotifPush(st,actor,kind,title,body,amount){
 }
 function demoSeedCtrl(st){
   st.cars=[
-    {id:'car-1',branch:'ديرب نجم',doc:{model:'تويوتا هايس',year:'2021',kind:'ميكروباص',color:'ابيض',vin:'JTFSK02P7M0123456',engine:'1HZ123456',supplier:'معرض النور',cost:520000,price:585000,status:'اتباع',soldTo:'dc1',soldDate:iso(now),soldBy:'سيد عبد الله',soldPrice:575000,branch:'ديرب نجم',added:iso(new Date(now.getTime()-30*864e5)),notes:'حالة ممتازة'}},
-    {id:'car-2',branch:'ديرب نجم',doc:{model:'كيا سيراتو',year:'2022',kind:'سيارة',color:'فضي',vin:'KNAFK411BN1234567',engine:'G4FG765432',supplier:'معرض الأمانة',cost:395000,price:445000,status:'متاح',branch:'ديرب نجم',added:iso(new Date(now.getTime()-12*864e5)),notes:''}},
-    {id:'car-3',branch:'ديرب نجم',doc:{model:'هيونداي H1',year:'2020',kind:'ميكروباص',color:'رمادي',vin:'KMHWH81KBEU654321',engine:'D4CB123789',supplier:'معرض النور',cost:470000,price:530000,status:'محجوز',branch:'ديرب نجم',added:iso(new Date(now.getTime()-5*864e5)),notes:'حجز بعربون 10 آلاف'}}
+    {id:'car-1',branch:'ديرب نجم',doc:{model:'تويوتا هايس',year:'2021',kind:'ميكروباص',color:'ابيض',vin:'JTFSK02P7M0123456',engine:'1HZ123456',supplier:'معرض النور',cost:520000,price:585000,status:'اتباع',soldTo:'dc1',soldDate:iso(new Date()),soldBy:'سيد عبد الله',soldPrice:575000,branch:'ديرب نجم',added:iso(new Date(Date.now()-30*864e5)),notes:'حالة ممتازة'}},
+    {id:'car-2',branch:'ديرب نجم',doc:{model:'كيا سيراتو',year:'2022',kind:'سيارة',color:'فضي',vin:'KNAFK411BN1234567',engine:'G4FG765432',supplier:'معرض الأمانة',cost:395000,price:445000,status:'متاح',branch:'ديرب نجم',added:iso(new Date(Date.now()-12*864e5)),notes:''}},
+    {id:'car-3',branch:'ديرب نجم',doc:{model:'هيونداي H1',year:'2020',kind:'ميكروباص',color:'رمادي',vin:'KMHWH81KBEU654321',engine:'D4CB123789',supplier:'معرض النور',cost:470000,price:530000,status:'محجوز',branch:'ديرب نجم',added:iso(new Date(Date.now()-5*864e5)),notes:'حجز بعربون 10 آلاف'}}
   ];
+  demoPut(st);
   if(st.ctrlSeeded)return;
   st.ctrlSeeded=true;
   const now=new Date();
@@ -3710,8 +3711,8 @@ function demoSeedCtrl(st){
     {id:'cr-demo-3',no:3,yr:now.getFullYear(),ts:at(14,10),day:iso(now),branch:'ديرب نجم',customer:'محمد إبراهيم عوض',customer_id:'dc2',amount:12000,method:'كاش',note:'قسط',by:'حسن محمود',voided:false}
   ];
   st.cashNo=3;
-  st.shifts=[{id:'sh-demo-1',branch:'ديرب نجم',day:iso(new Date(now.getTime()-864e5)),opened_at:new Date(now.getTime()-864e5).toISOString(),
-    opened_by_name:'حسن محمود',opening:5000,closed_at:new Date(now.getTime()-864e5+9*36e5).toISOString(),closed_by_name:'حسن محمود',
+  st.shifts=[{id:'sh-demo-1',branch:'ديرب نجم',day:iso(new Date(Date.now()-864e5)),opened_at:new Date(Date.now()-864e5).toISOString(),
+    opened_by_name:'حسن محمود',opening:5000,closed_at:new Date(Date.now()-864e5+9*36e5).toISOString(),closed_by_name:'حسن محمود',
     counted:96500,expected:96500+150,diff:-150,note:'',status:'closed'}];
   demoPut(st);
 }
