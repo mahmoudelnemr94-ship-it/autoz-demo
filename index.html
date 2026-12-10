@@ -2140,7 +2140,7 @@ function vAdmin(){
   const rows=staff.map(function(u){return '<div class="pv"><div class="row"><div><b>'+esc(u.name)+'</b>'+(u.active?'':' <span class="st bad">موقوف</span>')+
     '<div class="sub">'+esc(u.phone||'')+((u.phone&&u.email)?' · ':'')+esc(u.email||'')+(u.branch?' · '+esc(u.branch):'')+'</div>'+
     '<div class="sub"><span class="jobtag '+(u.job||'staff')+'">'+esc(JOB_LABEL[u.job||'staff']||'مندوب')+'</span> · '+cnt(u)+' صلاحية'+(u.last_login?' · آخر دخول '+fmtD(String(u.last_login).slice(0,10)):'')+'</div></div>'+
-    '<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn2" data-ur="'+u.id+'">الدور</button><button class="btn2" data-urp="'+u.id+'">باسورد مؤقت</button><button class="btn2" data-eu="'+u.id+'">تعديل</button><button class="btn2" data-du="'+u.id+'" style="color:var(--bad);border-color:var(--bad)">حذف</button></div></div></div>'}).join('')||'<div class="empty">لسه مفيش مندوبين</div>';
+    '<div class="row" style="gap:6px;flex-wrap:wrap;flex:1 0 100%;margin-top:8px"><button class="btn2" data-ur="'+u.id+'">الدور</button><button class="btn2" data-urp="'+u.id+'">باسورد مؤقت</button><button class="btn2" data-eu="'+u.id+'">تعديل</button><button class="btn2" data-du="'+u.id+'" style="color:var(--bad);border-color:var(--bad)">حذف</button></div></div></div>'}).join('')||'<div class="empty">لسه مفيش مندوبين</div>';
   let oldN=0;try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.customers)oldN=o.customers.length}catch(e){}
   return '<h2>المستخدمين</h2>'+
   '<div class="sub">انت المالك: بتضيف المندوبين وتحدد صلاحياتهم وتوقفهم أو تشيلهم في أي وقت. السيرفر نفسه بيرفض أي حركة مش مسموحة، مش الشاشة بس.</div>'+
@@ -3705,6 +3705,11 @@ function demoSeedCtrl(st){
     {id:'cr-demo-3',no:3,yr:now.getFullYear(),ts:at(14,10),day:iso(now),branch:'ديرب نجم',customer:'محمد إبراهيم عوض',customer_id:'dc2',amount:12000,method:'كاش',note:'قسط',by:'حسن محمود',voided:false}
   ];
   st.cashNo=3;
+  st.cars=[
+    {id:'car-1',branch:'ديرب نجم',doc:{model:'تويوتا هايس',year:'2021',kind:'ميكروباص',color:'ابيض',vin:'JTFSK02P7M0123456',engine:'1HZ123456',supplier:'معرض النور',cost:520000,price:585000,status:'اتباع',soldTo:'dc1',soldDate:iso(now),soldBy:'سيد عبد الله',soldPrice:575000,branch:'ديرب نجم',added:iso(new Date(now.getTime()-30*864e5)),notes:'حالة ممتازة'}},
+    {id:'car-2',branch:'ديرب نجم',doc:{model:'كيا سيراتو',year:'2022',kind:'سيارة',color:'فضي',vin:'KNAFK411BN1234567',engine:'G4FG765432',supplier:'معرض الأمانة',cost:395000,price:445000,status:'متاح',branch:'ديرب نجم',added:iso(new Date(now.getTime()-12*864e5)),notes:''}},
+    {id:'car-3',branch:'ديرب نجم',doc:{model:'هيونداي H1',year:'2020',kind:'ميكروباص',color:'رمادي',vin:'KMHWH81KBEU654321',engine:'D4CB123789',supplier:'معرض النور',cost:470000,price:530000,status:'محجوز',branch:'ديرب نجم',added:iso(new Date(now.getTime()-5*864e5)),notes:'حجز بعربون 10 آلاف'}}
+  ];
   st.shifts=[{id:'sh-demo-1',branch:'ديرب نجم',day:iso(new Date(now.getTime()-864e5)),opened_at:new Date(now.getTime()-864e5).toISOString(),
     opened_by_name:'حسن محمود',opening:5000,closed_at:new Date(now.getTime()-864e5+9*36e5).toISOString(),closed_by_name:'حسن محمود',
     counted:96500,expected:96500+150,diff:-150,note:'',status:'closed'}];
@@ -3740,6 +3745,17 @@ demoRpc=function(fn,a){
   if(fn==='inst_setting_set'){
     if(a.p_key==='notif_min'){st.notifMin=a.p_value;demoPut(st)}
     return {ok:true};
+  }
+  if(fn==='inst_kz_list'){
+    if(a.p_kind==='car')return (st.cars||[]).map(function(x){return {id:x.id,branch:x.branch,doc:x.doc}});
+    if(a.p_kind==='purchase')return [];
+    return [];
+  }
+  if(fn==='inst_kz_save'){
+    st.cars=st.cars||[];
+    const i=st.cars.findIndex(function(x){return x.id===a.p_id});
+    if(i>=0)st.cars[i].doc=a.p_doc;else st.cars.push({id:a.p_id,branch:a.p_doc.branch||'',doc:a.p_doc});
+    demoPut(st);return {ok:true};
   }
   if(fn==='inst_audit_list'){
     let L=(st.audit||[]).slice();
